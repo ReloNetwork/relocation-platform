@@ -100,14 +100,12 @@ export default function JournalArticle({ slug }: { slug: string }) {
           <section className="journal-article__next" aria-label="Next steps">
             <div>
               <span>PLANNING A LONDON MOVE?</span>
-              <h2>Turn your questions into a clear brief.</h2>
+              <h2>Make your London move with Land Ready.</h2>
               <p>
-                Tell us about your timing, household and priorities. A person
-                will review the whole picture and turn it into a recommended
-                next step.
+                Explore personal home search and settling-in support, starting with your included London Home & Life Map.
               </p>
-              <Link href="/executive-intake">
-                Start your move <span aria-hidden="true">→</span>
+              <Link href="/land-ready">
+                Explore Land Ready <span aria-hidden="true">→</span>
               </Link>
             </div>
             <aside>

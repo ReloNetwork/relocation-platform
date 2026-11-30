@@ -13,9 +13,9 @@ const routes = [
   {
     number: '01',
     title: 'I am moving to London',
-    text: 'Tell us when you are moving, who is coming and what support you need. We turn the full picture into a clear, considered next step.',
-    action: 'Start your private brief',
-    href: '/executive-intake',
+    text: 'Explore Land Ready: a personal home search and relocation service, with your London Home & Life Map included.',
+    action: 'Explore Land Ready',
+    href: '/land-ready',
   },
   {
     number: '02',

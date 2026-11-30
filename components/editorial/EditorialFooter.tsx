@@ -11,8 +11,9 @@ export default function EditorialFooter() {
         <b>EXPLORE</b>
         <Link href="/move">Move</Link>
         <Link href="/live">Live</Link>
+        <Link href="/property-hunt-live">Property Hunt LIVE</Link>
         <Link href="/discover">Discover</Link>
-        <Link href="/executive-intake">Start your move</Link>
+        <Link href="/land-ready">Land Ready</Link>
       </div>
       <div>
         <b>READ &amp; CONNECT</b>
@@ -20,6 +21,7 @@ export default function EditorialFooter() {
         <Link href="/journal">Journal</Link>
         <Link href="/newsletter">The London Brief</Link>
         <Link href="/partner-application">Partner with us</Link>
+        <Link href="/property-hunt-live">Collaborate on a viewing</Link>
       </div>
       <div>
         <b>CONTACT</b>

@@ -5,7 +5,6 @@ import Layout from '@/components/Layout';
 import HomepageLead from '@/components/editorial/HomepageLead';
 import HorizontalIntelligence from '@/components/editorial/HorizontalIntelligence';
 import AskReloBand from '@/components/editorial/AskReloBand';
-import LandingListSignup from '@/components/editorial/LandingListSignup';
 import {
   getActiveHomepageEditorialCampaign,
   homepageEditorialCampaign,
@@ -33,9 +32,7 @@ export default function HomePage() {
               MADE CLEARER.
             </h2>
             <p>
-              Moving to London brings a lot of choices. We help you understand
-              the areas, plan what to do first and find the right people when
-              you need them.
+              We help international professionals, individuals, couples and families choose where to live, navigate London home searches and settle in with the right support.
             </p>
             <div className="home-intro__actions">
               <Link className="button button--gold" href="/move">
@@ -53,6 +50,16 @@ export default function HomePage() {
             height={1200}
           />
         </section>
+        <section className="bg-[#0B1B2B] px-6 py-16 text-white">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#D9BB71]">PROPERTY HUNT LIVE</p>
+              <h2 className="mt-3 font-serif text-4xl">London homes. Live from the property.</h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-white/75">Interactive home viewings and neighbourhood insight for people moving to London. Estate agents and developers can discuss potential property-viewing collaborations.</p>
+            </div>
+            <Link href="/property-hunt-live" className="shrink-0 border border-white/60 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wide text-white">Explore Property Hunt LIVE</Link>
+          </div>
+        </section>
         <HorizontalIntelligence />
         <section className="programme">
           <h2>
@@ -65,23 +72,23 @@ export default function HomePage() {
               [
                 '01',
                 'ASK ONE QUESTION',
-                'Ask about an area, a school, housing or what to do first.',
+                'Get free introductory answers about London areas, housing or the first steps in a move.',
                 '/ask-relo',
                 'Ask Relo',
               ],
               [
                 '02',
-                'LEARN ABOUT LONDON',
-                'Read practical guides and get The London Brief by email.',
-                '/journal',
-                'Read the Journal',
+                'PREPARE WITH US',
+                'Join our £100 monthly workshop and put your London rental search in order.',
+                '/workshop',
+                'Explore the workshop',
               ],
               [
                 '03',
-                'TELL US ABOUT YOUR MOVE',
-                'Send your details when you are ready for a person to review them.',
-                '/executive-intake',
-                'Start Your Move',
+                'LAND READY',
+                'Personal home search and settling-in support, with your London Home & Life Map included.',
+                '/land-ready',
+                'Read the offer',
               ],
             ].map(([n, t, p, href, action]) => (
               <article key={n}>
@@ -130,20 +137,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </section>
-        <section className="landing-panel">
-          <h2>
-            LAND
-            <br />
-            READY.
-          </h2>
-          <LandingListSignup
-            enabled={Boolean(
-              process.env.BEEHIIV_API_KEY &&
-              process.env.BEEHIIV_PUBLICATION_ID &&
-              process.env.BEEHIIV_LANDING_LIST_AUTOMATION_ID
-            )}
-          />
         </section>
         <AskReloBand />
       </main>
