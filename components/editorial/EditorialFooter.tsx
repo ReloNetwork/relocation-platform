@@ -13,7 +13,7 @@ export default function EditorialFooter() {
         <Link href="/live">Live</Link>
         <Link href="/property-hunt-live">Property Hunt LIVE</Link>
         <Link href="/discover">Discover</Link>
-        <Link href="/executive-intake">Start your move</Link>
+        <Link href="/land-ready">Land Ready</Link>
       </div>
       <div>
         <b>READ &amp; CONNECT</b>

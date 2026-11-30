@@ -9,6 +9,7 @@ const expectedMigrations = [
   '20260826000100_partner_sales_leads.sql',
   '20260826000200_commercial_events.sql',
   '20260902000100_ask_relo_followups.sql',
+  '20261130000100_land_ready_funnel.sql',
 ]
 
 describe('production migration contract', () => {

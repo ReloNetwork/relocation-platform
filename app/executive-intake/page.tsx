@@ -538,7 +538,7 @@ export default function ExecutiveIntakePage() {
                 </div>
                 <div>
                   <div className="font-medium text-[#0B1B2B] mb-1">What will I receive?</div>
-                  <div className="text-[#6B7280]">A response about your enquiry and possible next steps. A personalised area report is a separate £249 consultation.</div>
+                  <div className="text-[#6B7280]">A response about your enquiry and possible next steps. Your London Home & Life Map is included in Land Ready.</div>
                 </div>
                 <div>
                   <div className="font-medium text-[#0B1B2B] mb-1">What if my plans are still changing?</div>

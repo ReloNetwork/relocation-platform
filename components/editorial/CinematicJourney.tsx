@@ -47,7 +47,7 @@ const scenes = [
     label: 'ASK RELO',
     eyebrow: 'ASK RELO',
     title: 'DON’T SEARCH\nLONDON. ASK IT.',
-    body: 'Ask five introductory questions for free. Personalised consultations and human support are separate services.',
+    body: 'Ask three introductory questions for free, then explore the workshop or Land Ready for your next step.',
     image: '/images/editorial/london-arrival-cinematic.webp',
   },
 ];
@@ -169,9 +169,9 @@ export default function CinematicJourney() {
               </Link>
               <Link
                 className="button button--glass"
-                href="/london-landing-list"
+                href="/ask-relo"
               >
-                GET THE LANDING LIST
+                ASK RELO
               </Link>
             </div>
           )}

@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { funnelBriefSchema } from '@/lib/land-ready'
 import { createWebVoiceCall } from '@/lib/retell'
 import { ASK_RELO_SESSION_LIMIT } from '@/lib/ask-relo-config'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -10,6 +11,7 @@ export const runtime = 'nodejs'
 const voiceRequestSchema = z.object({
   type: z.literal('web'),
   sessionId: z.string().uuid(),
+  brief: funnelBriefSchema.optional(),
 })
 
 function requestAddress(request: NextRequest) {
@@ -98,7 +100,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const webCall = await createWebVoiceCall(parsed.data.sessionId)
+    const webCall = await createWebVoiceCall(parsed.data.sessionId, parsed.data.brief)
     return NextResponse.json({
       success: true,
       accessToken: webCall.accessToken,

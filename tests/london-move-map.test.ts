@@ -41,25 +41,10 @@ describe('paid London consultation', () => {
     expect(moveMapBriefSchema.safeParse({ ...brief, startNow: false }).success).toBe(false);
     expect(moveMapBriefSchema.safeParse({ ...brief, consent: false }).success).toBe(false);
   });
-  it('charges the server price even when a buyer supplies a different price', async () => {
-    const response = await POST(request({ ...brief, price: 1, successUrl: 'https://other.example' }));
-    expect(response.status).toBe(200);
-    const [params, options] = mocks.create.mock.calls[0];
-    expect(params.line_items[0].price_data.unit_amount).toBe(24900);
-    expect(params.line_items[0].price_data.currency).toBe('gbp');
-    expect(params.success_url).toBe(`${origin}/london-move-map/thank-you?session_id={CHECKOUT_SESSION_ID}`);
-    expect(options.idempotencyKey).toMatch(/^move-map\//);
-  });
-  it('keeps checkout closed without the required webhook or account configuration', async () => {
-    mocks.endpoints.mockResolvedValue({ data: [] });
-    expect((await POST(request(brief))).status).toBe(503);
-    expect(mocks.create).not.toHaveBeenCalled();
-    vi.stubEnv('RESEND_API_KEY', '');
-    expect((await moveMapReadiness(origin)).ready).toBe(false);
-  });
-  it('rejects cross-origin requests and incomplete briefs before creating a session', async () => {
-    expect((await POST(request(brief, 'https://other.example'))).status).toBe(403);
-    expect((await POST(request({ ...brief, name: '' }))).status).toBe(400);
+  it('retires new standalone Map purchases without calling Stripe', async () => {
+    const response = await POST(request(brief));
+    expect(response.status).toBe(410);
+    expect(await response.json()).toMatchObject({ next: '/land-ready#home-life-map' });
     expect(mocks.create).not.toHaveBeenCalled();
   });
   it('never confirms an unpaid, unrelated, underpaid or wrong-currency order', () => {

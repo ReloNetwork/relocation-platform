@@ -25,7 +25,7 @@ export default function PropertyHuntLivePage() {
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#374151]">A considered way to introduce London homes to international professionals and families. Property Hunt LIVE is our developing series of interactive property viewings. The aim is to explore homes on camera, answer practical questions and show how a home fits into everyday London life.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/partner-application?interest=property-live" className="bg-[#0B1B2B] px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white">Propose a property</Link>
-          <Link href="/move" className="border border-[#0B1B2B] px-6 py-4 text-sm font-semibold uppercase tracking-wide">Planning your move?</Link>
+          <Link href="/ask-relo" className="border border-[#0B1B2B] px-6 py-4 text-sm font-semibold uppercase tracking-wide">Ask about your London move</Link>
         </div>
         <p className="mt-4 text-sm text-[#586170]">For estate agents, developers, building managers and property teams. Access and filming are always subject to agreement.</p>
       </div>

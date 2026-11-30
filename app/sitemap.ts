@@ -6,7 +6,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const coreRoutes = [
     '',
     '/move',
-    '/london-move-map',
+    '/land-ready',
+    '/land-ready/introduction',
+    '/workshop',
+    '/property-hunt-live',
     '/live',
     '/discover',
     '/network',

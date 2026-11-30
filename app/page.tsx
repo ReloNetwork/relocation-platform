@@ -5,7 +5,6 @@ import Layout from '@/components/Layout';
 import HomepageLead from '@/components/editorial/HomepageLead';
 import HorizontalIntelligence from '@/components/editorial/HorizontalIntelligence';
 import AskReloBand from '@/components/editorial/AskReloBand';
-import LandingListSignup from '@/components/editorial/LandingListSignup';
 import {
   getActiveHomepageEditorialCampaign,
   homepageEditorialCampaign,
@@ -79,17 +78,17 @@ export default function HomePage() {
               ],
               [
                 '02',
-                'LEARN ABOUT LONDON',
-                'Read practical guides and get The London Brief by email.',
-                '/journal',
-                'Read the Journal',
+                'PREPARE WITH US',
+                'Join our £100 monthly workshop and put your London rental search in order.',
+                '/workshop',
+                'Explore the workshop',
               ],
               [
                 '03',
-                'TELL US ABOUT YOUR MOVE',
-                'Enquire about hands-on home search and relocation support. No payment or commitment to enquire.',
-                '/executive-intake',
-                'Start Your Move',
+                'LAND READY',
+                'Personal home search and settling-in support, with your London Home & Life Map included.',
+                '/land-ready',
+                'Read the offer',
               ],
             ].map(([n, t, p, href, action]) => (
               <article key={n}>
@@ -138,20 +137,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </section>
-        <section className="landing-panel">
-          <h2>
-            LAND
-            <br />
-            READY.
-          </h2>
-          <LandingListSignup
-            enabled={Boolean(
-              process.env.BEEHIIV_API_KEY &&
-              process.env.BEEHIIV_PUBLICATION_ID &&
-              process.env.BEEHIIV_LANDING_LIST_AUTOMATION_ID
-            )}
-          />
         </section>
         <AskReloBand />
       </main>

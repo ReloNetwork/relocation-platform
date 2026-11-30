@@ -56,7 +56,7 @@ describe('website copy', () => {
   });
 
   it('connects the commercial funnel without collapsing the editorial layer', () => {
-    const move = readFileSync('app/move/page.tsx', 'utf8');
+    const move = readFileSync('components/funnel/OfferPage.tsx', 'utf8');
     const intake = readFileSync('app/executive-intake/page.tsx', 'utf8');
     const home = readFileSync('app/page.tsx', 'utf8');
     const homepageLead = readFileSync(
@@ -65,9 +65,9 @@ describe('website copy', () => {
     );
     const homepageCampaign = readFileSync('lib/homepage-editorial.ts', 'utf8');
 
-    expect(move).toContain('href="/executive-intake"');
-    expect(move).not.toContain('href="/ask-relo"');
-    expect(move).toContain('href="/journal"');
+    expect(move).toContain('href="/workshop"');
+    expect(move).toContain('href="/ask-relo"');
+    expect(move).toContain('INCLUDED IN LAND READY');
     expect(intake).toContain('TELL US ABOUT YOUR MOVE');
     expect(home).toContain('<HomepageLead campaign={activeCampaign} />');
     expect(homepageLead).toContain('return <CinematicJourney />');
@@ -75,13 +75,13 @@ describe('website copy', () => {
     expect(homepageLead).toMatch(
       /Ask Relo recommendations\s+remain guided by each reader's needs\./
     );
-    expect(move).toContain('LET US UNDERSTAND YOUR MOVE.');
+    expect(move).toContain('Ready. Right place. Rooted.');
     expect(move).not.toContain('YOU DO NOT PAY BEFORE WE UNDERSTAND YOUR MOVE.');
     expect(homepageCampaign).toContain(
       'homepageEditorialCampaign: HomepageEditorialCampaign | null = null'
     );
     expect(home).toContain('href="/move"');
-    expect(home).toContain("'/executive-intake'");
+    expect(home).toContain("'/land-ready'");
     expect(home).toContain("'/ask-relo'");
     expect(home).toContain('href="/journal"');
   });
@@ -125,7 +125,7 @@ describe('website copy', () => {
     expect(clientJourney).not.toMatch(/£5,000 (?:service|concierge)/i);
     expect(editorialJourney).toContain('EditorialPartnershipBand');
     expect(editorialJourney).toContain('Partnerships are clearly identified');
-    expect(editorialJourney).toContain('href="/executive-intake"');
+    expect(editorialJourney).toContain('href="/land-ready"');
     expect(editorialJourney).toContain('href="/partner-application"');
   });
 

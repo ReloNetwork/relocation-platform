@@ -4,10 +4,11 @@ import LegalDocument from '@/components/legal/LegalDocument'
 export const metadata: Metadata = { title: 'Privacy Policy' }
 
 export default function PrivacyPage() {
-  return <LegalDocument eyebrow="PRIVACY" title="Privacy, plainly stated." summary="This notice explains what information we collect, why we need it and what you can ask us to do with it. It covers our website, newsletter, Ask Relo and client and partner enquiries." updated="7 September 2026" sections={[
+  return <LegalDocument eyebrow="PRIVACY" title="Privacy, plainly stated." summary="This notice explains what information we collect, why we need it and what you can ask us to do with it. It covers our website, newsletter, Ask Relo and client and partner enquiries." updated="30 November 2026" sections={[
     { title: 'Who is responsible', paragraphs: ['Relo Network Ltd operates The Relo Network from London, United Kingdom. We are the data controller, which means we decide how and why the information described here is used. Email hello@therelonetwork.com with privacy questions or rights requests.'] },
     { title: 'Information we collect', bullets: [
       'Newsletter: email address, consent record, source and subscription status.',
+      'Land Ready sign-up: name, email, household type, rental or purchase intent, move timing, service permission and a separate optional newsletter consent record. We use these to recommend the next step and respond about your move. Signing up does not reserve a workshop place or purchase a service.',
       'Relocation briefs: contact details, current location, move timing, housing preferences, household composition and the support you request.',
       'Partner applications: professional contact details, company, website, service category, campaign objectives, budget range and application notes.',
       'Ask Relo text: your questions and the recent conversation needed to answer them, plus a random session identifier and a one-way code used to enforce question limits.',

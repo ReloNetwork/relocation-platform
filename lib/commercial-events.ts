@@ -1,5 +1,7 @@
 export const commercialEventNames = [
   'newsletter_submitted',
+  'funnel_signup_completed',
+  'funnel_next_step_opened',
   'landing_list_submitted',
   'ask_relo_question_answered',
   'ask_relo_limit_reached',

@@ -12,11 +12,10 @@ function AskReloContent() {
           <span className="vertical-label">ASK RELO</span>
           <div>
             <p className="eyebrow">ASK RELO</p>
-            <h1>ASK A QUESTION ABOUT MOVING TO LONDON.</h1>
+            <h1>GET READY FOR YOUR LONDON MOVE.</h1>
             <i />
             <p>
-              Ask about areas, schools, housing or what to do first. You can ask
-              five questions for free.
+              Your London Rental Ready Assistant. Ask three questions for free about areas, housing or what to do first. Then explore the workshop or Land Ready for your next step.
             </p>
           </div>
           <div style={{ minHeight: 560 }}>

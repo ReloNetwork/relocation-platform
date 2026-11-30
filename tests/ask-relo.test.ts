@@ -86,7 +86,7 @@ describe('Ask Relo answer engine', () => {
     expect(url).toBe('https://api.openai.com/v1/responses')
     expect(JSON.parse(init.body)).toMatchObject({
       model: 'test-model',
-      instructions: ASK_RELO_INSTRUCTIONS,
+      instructions: expect.stringContaining(ASK_RELO_INSTRUCTIONS),
       max_output_tokens: 1200,
       store: false,
     })
@@ -157,11 +157,11 @@ describe('Ask Relo voice boundary', () => {
           ],
         },
         retell_llm: {
-          general_prompt: ASK_RELO_VOICE_INSTRUCTIONS,
+          general_prompt: expect.stringContaining(ASK_RELO_VOICE_INSTRUCTIONS),
           begin_message: ASK_RELO_VOICE_GREETING,
         },
         conversation_flow: {
-          global_prompt: ASK_RELO_VOICE_INSTRUCTIONS,
+          global_prompt: expect.stringContaining(ASK_RELO_VOICE_INSTRUCTIONS),
         },
       },
       metadata: { source: 'ask_relo_web', session_id: sessionId },
@@ -182,7 +182,7 @@ describe('Ask Relo voice boundary', () => {
     expect(ASK_RELO_VOICE_INSTRUCTIONS).toContain(
       'Ask at most one focused follow-up question',
     )
-    expect(ASK_RELO_SESSION_LIMIT).toBe(5)
+    expect(ASK_RELO_SESSION_LIMIT).toBe(3)
     expect(ASK_RELO_VOICE_MAX_DURATION_MS).toBe(420_000)
   })
 

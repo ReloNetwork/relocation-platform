@@ -2822,3 +2822,66 @@ h3,
     width: 100%;
   }
 }
+
+/* Land Ready uses the editorial navy, blue and red palette. */
+.land-ready-page { color: var(--navy); background: #fff; }
+.land-ready-page h1 { font-size: clamp(2.5rem, 5.3vw, 5.3rem); line-height: 1.06; letter-spacing: -.045em; max-width: 1000px; }
+.land-ready-page h1 em { font-weight: 400; }
+.land-ready-page h2 { font-size: clamp(2rem, 3.5vw, 3.7rem); line-height: 1.14; margin: 18px 0 28px; letter-spacing: -.035em; }
+.land-ready-page h3, .funnel-signup h3 { font-size: 1.7rem; line-height: 1.2; margin: 14px 0; }
+.land-ready-page p { font-size: 1rem; line-height: 1.75; margin: 14px 0; max-width: 760px; }
+.land-ready-page .land-ready-lede { font-size: 1.25rem; line-height: 1.6; }
+.land-ready-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; align-items: center; padding: 80px max(24px, 5vw); min-height: 720px; }
+.land-ready-hero-image { position: relative; height: 600px; }
+.land-ready-hero-image img { object-fit: cover; }
+.land-ready-section { max-width: 1280px; padding: 80px 32px; margin: auto; scroll-margin-top: 100px; }
+.land-ready-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
+.land-ready-grid article { border-top: 1px solid #9aabba; padding-top: 24px; }
+.land-ready-number { color: var(--red); font-size: 1rem; }
+.land-ready-map { background: var(--blue); scroll-margin-top: 100px; }
+.land-ready-inclusions { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 50px; padding: 0 0 0 22px; margin: 35px 0; font-size: 1.05rem; line-height: 1.7; }
+.land-ready-price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 36px 0; }
+.land-ready-price-grid article { padding: 36px; border: 1px solid #9aabba; }
+.land-ready-page .land-ready-price { font-family: Georgia, serif; font-size: 3rem; line-height: 1.1; }
+.land-ready-availability { border-top: 1px solid #c7d2dd; padding-top: 20px; }
+.land-ready-faq { max-width: 920px; }
+.land-ready-faq details { border-bottom: 1px solid #c7d2dd; padding: 22px 0; }
+.land-ready-faq summary { font-size: 1.1rem; cursor: pointer; font-weight: 600; }
+.land-ready-closing { background: var(--blue); padding: 80px max(24px, 8vw); }
+.funnel-kicker, .land-ready-page .funnel-kicker { font-family: var(--font-inter), Arial, sans-serif; font-size: .8rem; font-weight: 650; letter-spacing: .16em; line-height: 1.5; margin-bottom: 20px; }
+.funnel-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 30px 0 12px; }
+.funnel-button { display: inline-flex; justify-content: center; align-items: center; background: var(--navy); color: white; padding: 16px 22px; font-size: .95rem; line-height: 1.3; font-weight: 600; border: 1px solid var(--navy); text-decoration: none; min-height: 48px; text-align: center; cursor: pointer; }
+.funnel-button:hover { background: #234971; }
+.funnel-button:focus-visible, .funnel-text-link:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.funnel-button:disabled { opacity: .6; cursor: wait; }
+.funnel-button-outline { background: transparent; color: var(--navy); }
+.funnel-button-outline:hover { background: #dceaf6; }
+.funnel-text-link { display: block; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; margin-top: 16px; }
+.funnel-next-step, .funnel-signup { background: #edf3f9; color: var(--navy); padding: 24px; margin: 24px 0; font-size: 1rem; line-height: 1.6; }
+.funnel-next-step p, .funnel-signup p { font-size: 1rem; margin: 12px 0; line-height: 1.6; }
+.funnel-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+.funnel-form-grid label { display: block; font-size: .9rem; line-height: 1.5; }
+.funnel-form-grid input, .funnel-form-grid select { display: block; width: 100%; min-width: 0; font-size: 1rem; background: white; color: var(--navy); border: 1px solid #7b8d9f; padding: 12px; margin-top: 7px; min-height: 48px; border-radius: 0; }
+.funnel-form-grid input:focus, .funnel-form-grid select:focus { outline: 2px solid var(--navy); outline-offset: 2px; }
+.funnel-check { display: block; font-size: .9rem; line-height: 1.65; margin: 16px 0; cursor: pointer; }
+.funnel-check input { margin-right: 10px; width: 17px; height: 17px; vertical-align: middle; accent-color: var(--navy); }
+.funnel-check a { text-decoration: underline; }
+.funnel-error { color: #9f1c25; }
+.land-ready-introduction, .land-ready-workshop { padding-top: 100px; }
+.land-ready-video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--navy); margin: 35px 0; }
+.land-ready-video-placeholder { padding: 60px; color: white; background: var(--navy); margin: 35px 0; }
+.land-ready-video-placeholder h2 { color: white; }
+.land-ready-workshop-meta { display: flex; gap: 20px; flex-wrap: wrap; padding: 24px 0; margin: 28px 0; border-block: 1px solid #9aabba; }
+.land-ready-workshop-booking { padding: 36px 0; max-width: 840px; }
+@media (max-width: 800px) {
+ .land-ready-hero { grid-template-columns: 1fr; padding-top: 50px; }
+ .land-ready-hero-image { height: 380px; }
+ .land-ready-section { padding: 50px 24px; }
+ .land-ready-grid, .land-ready-price-grid, .land-ready-inclusions { grid-template-columns: 1fr; }
+ .land-ready-price-grid article { padding: 24px; }
+ .land-ready-video-placeholder { padding: 32px; }
+ .land-ready-workshop-meta { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 480px) { .funnel-form-grid { grid-template-columns: 1fr; } .funnel-signup, .funnel-next-step { padding: 18px; } }
+
+.ask-relo-funnel-actions { max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; }

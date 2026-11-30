@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 const links = [
   ['Move', '/move'],
   ['Property Hunt LIVE', '/property-hunt-live'],
-  ['Live', '/live'],
+  ['Workshop', '/workshop'],
   ['Discover', '/discover'],
   ['Network', '/network'],
   ['Journal', '/journal'],
@@ -29,8 +29,8 @@ export default function GlobalNavigationFixed() {
             {label}
           </Link>
         ))}
-        <Link className="nav-move" href="/executive-intake">
-          START YOUR MOVE
+        <Link className="nav-move" href="/land-ready">
+          LAND READY
         </Link>
       </nav>
       <button
