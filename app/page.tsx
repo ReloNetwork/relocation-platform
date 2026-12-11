@@ -67,7 +67,7 @@ export default function HomePage() {
               [
                 '02',
                 'LAND READY',
-                'A £4,500 rental move service, from preparation and search to settling in. Purchases are not open yet.',
+                'Personal help with your London rental move, from preparation and search to settling in. Purchases are not open yet.',
                 '/move',
                 'See Land Ready',
               ],
@@ -133,7 +133,7 @@ export default function HomePage() {
             READY.
           </h2>
           <div className="landing-signup landing-signup--paused">
-            <p>One clear service for your London rental move. £4,500, with the London Home &amp; Life Map included.</p>
+            <p>One clear service for your London rental move, with the London Home &amp; Life Map included in week one.</p>
             <Link href="/move">SEE HOW LAND READY WORKS →</Link>
           </div>
         </section>

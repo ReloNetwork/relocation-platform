@@ -48,6 +48,11 @@ describe('partner qualification', () => {
     expect(scorePartnerApplication(application)).toEqual({ score: 9, quality: 'priority' })
   })
 
+  it('accepts enquiries without a public budget question', () => {
+    const { budget: _budget, ...enquiry } = baseApplication
+    expect(partnerApplicationSchema.parse(enquiry).budget).toBe('unsure')
+  })
+
   it('routes an early, low-budget application to nurture', () => {
     const application = partnerApplicationSchema.parse({
       ...baseApplication,

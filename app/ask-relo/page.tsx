@@ -49,7 +49,7 @@ function AskReloContent() {
         </section>
         <section className="mx-auto max-w-4xl px-6 py-14 text-center">
           <h2 className="font-serif text-3xl text-[#142e50]">Need someone to manage the move with you?</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#4b5563]">Land Ready is our £4,500 rental move service. It includes your London Home &amp; Life Map, search support, viewings, offers and help settling in. Purchases are not open yet.</p>
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#4b5563]">Land Ready is our rental move service. It includes your London Home &amp; Life Map, search support, viewings, offers and help settling in. Purchases are not open yet.</p>
           <a className="button button--gold mt-7 inline-flex" href="/move">SEE LAND READY</a>
         </section>
         <p

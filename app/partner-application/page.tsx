@@ -138,30 +138,17 @@ export default function PartnerApplicationPage() {
                 <option value="not-yet">Not yet</option>
               </select>
             </label>
-            <div className="partner-editorial-form__row">
-              <label>
-                What would you like to achieve?
-                <select name="objective" required defaultValue="">
-                  <option value="" disabled>Select one</option>
-                  <option value="authority">Build trust in our area of expertise</option>
-                  <option value="reach">Reach the right audience</option>
-                  <option value="enquiries">Receive relevant enquiries</option>
-                  <option value="thought-leadership">Explain our expertise clearly</option>
-                  <option value="knowledge">Share useful information Relo can check</option>
-                </select>
-              </label>
-              <label>
-                Working budget
-                <select name="budget" required defaultValue="">
-                  <option value="" disabled>Select one</option>
-                  <option value="under-2500">Under £2,500</option>
-                  <option value="2500-5000">£2,500–£5,000</option>
-                  <option value="5000-15000">£5,000–£15,000</option>
-                  <option value="15000-plus">£15,000+</option>
-                  <option value="unsure">Not yet defined</option>
-                </select>
-              </label>
-            </div>
+            <label>
+              What would you like to achieve?
+              <select name="objective" required defaultValue="">
+                <option value="" disabled>Select one</option>
+                <option value="authority">Build trust in our area of expertise</option>
+                <option value="reach">Reach the right audience</option>
+                <option value="enquiries">Receive relevant enquiries</option>
+                <option value="thought-leadership">Explain our expertise clearly</option>
+                <option value="knowledge">Share useful information Relo can check</option>
+              </select>
+            </label>
             <label>
               Preferred timing
               <select name="timing" required defaultValue="">
