@@ -65,7 +65,7 @@ describe('website copy', () => {
     const homepageCampaign = readFileSync('lib/homepage-editorial.ts', 'utf8');
 
     expect(move).toContain('href="/ask-relo"');
-    expect(move).toContain('£4,500');
+    expect(move).not.toMatch(/£4,500|£249|£100|£15,000/);
     expect(move).toContain('purchases are not open yet');
     expect(home).toContain('<HomepageLead campaign={activeCampaign} />');
     expect(homepageLead).toContain('return <CinematicJourney />');
@@ -82,6 +82,21 @@ describe('website copy', () => {
     expect(home).not.toContain("'/executive-intake'");
     expect(home).toContain("'/ask-relo'");
     expect(home).toContain("'/journal'");
+  });
+
+  it('keeps offer prices off the public entry pages', () => {
+    const publicEntryPages = [
+      'app/page.tsx',
+      'app/move/page.tsx',
+      'app/ask-relo/page.tsx',
+      'app/layout.tsx',
+      'app/partner-application/page.tsx',
+      'app/partner-application/media-pack/page.tsx',
+    ];
+
+    for (const path of publicEntryPages) {
+      expect(readFileSync(path, 'utf8')).not.toMatch(/£[0-9][0-9,]*/);
+    }
   });
 
   it('keeps the partner media pack inside the homepage brand palette', () => {

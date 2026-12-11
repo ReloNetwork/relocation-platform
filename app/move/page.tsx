@@ -5,7 +5,7 @@ import Layout from '@/components/Layout';
 export const metadata: Metadata = {
   title: 'Land Ready | London rental move support',
   description:
-    'Land Ready is a £4,500 rental move service for international professionals arriving in London. Prepare to apply, find a suitable home and settle in.',
+    'Land Ready is personal rental move support for international professionals arriving in London. Prepare to apply, find a suitable home and settle in.',
   alternates: { canonical: '/move' },
 };
 
@@ -60,7 +60,7 @@ export default function MovePage() {
         <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1.2fr_.8fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#966521]">
-              One service, one clear price
+              What Land Ready includes
             </p>
             <h2 className="mt-5 font-serif text-4xl md:text-5xl">Land Ready</h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[#45515d]">
@@ -71,16 +71,15 @@ export default function MovePage() {
           </div>
           <div className="border border-[#caa65e] bg-white p-8">
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#966521]">
-              Rental move
+              Included from week one
             </p>
-            <p className="mt-3 font-serif text-5xl">£4,500</p>
+            <h3 className="mt-3 font-serif text-3xl">Your London Home &amp; Life Map</h3>
             <p className="mt-3 leading-7 text-[#45515d]">
-              One fee for the agreed service. No monthly retainer.
+              We compare areas against your work, budget and everyday needs before the search begins.
             </p>
             <p className="mt-5 border-t border-[#e6dfd3] pt-5 leading-7 text-[#45515d]" id="map">
-              Your London Home &amp; Life Map is included in week one. If you
-              already paid £249 for the Map, that payment is credited against
-              the £4,500 fee.
+              If you previously bought the Map, what you paid will be credited
+              when you join Land Ready.
             </p>
           </div>
         </section>
@@ -140,7 +139,7 @@ export default function MovePage() {
               <h2 className="mt-5 font-serif text-4xl md:text-5xl">Ask Relo about your move.</h2>
               <p className="mt-5 text-lg leading-8 text-white/85">
                 Tell Relo when you are moving and what decision is hardest.
-                The £100 Landlord-Ready File workshop is being prepared; its
+                The Landlord-Ready File workshop is being prepared; its
                 date and ticket sales will be announced when confirmed.
               </p>
             </div>

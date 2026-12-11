@@ -12,7 +12,7 @@ export const partnerApplicationSchema = z.object({
   partnershipInterest: z.enum(['editorial', 'newsletter', 'network', 'ask-relo', 'unsure']),
   audienceFit: z.enum(['yes', 'partly', 'not-yet']),
   objective: z.enum(['authority', 'reach', 'enquiries', 'thought-leadership', 'knowledge']),
-  budget: z.enum(['under-2500', '2500-5000', '5000-15000', '15000-plus', 'unsure']),
+  budget: z.enum(['under-2500', '2500-5000', '5000-15000', '15000-plus', 'unsure']).default('unsure'),
   timing: z.enum(['0-30', '31-90', '90-plus', 'exploring']),
   message: z.string().trim().min(30).max(4000),
   consent: z.literal('yes'),

@@ -40,7 +40,6 @@ export default function PartnerMediaPackPage() {
               <article key={item.name}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <h3>{item.name}</h3>
-                <strong>{item.availability}</strong>
                 <p>{item.includes}</p>
               </article>
             ))}
@@ -50,7 +49,7 @@ export default function PartnerMediaPackPage() {
         <section className="partner-pack__section partner-pack__section--ivory">
           <div>
             <p className="brief-eyebrow">EXAMPLE PACKAGE</p>
-            <h2>Practical guide campaign · £2,500</h2>
+            <h2>Example practical guide campaign</h2>
           </div>
           <div className="partner-pack__columns">
             <div>
@@ -106,7 +105,7 @@ export default function PartnerMediaPackPage() {
           <h2>Tell us about your business and what you want to achieve.</h2>
           <p>
             We will check whether your expertise is useful for our readers. If it is,
-            we will suggest a clear option, schedule and price.
+            we will suggest a clear option and schedule for your business.
           </p>
           <Link href="/partner-application">SEND A PARTNER ENQUIRY</Link>
           <small>Questions: hello@therelonetwork.com</small>
