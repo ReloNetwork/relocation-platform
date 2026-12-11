@@ -12,7 +12,8 @@ export default function EditorialFooter() {
         <Link href="/move">Move</Link>
         <Link href="/live">Live</Link>
         <Link href="/discover">Discover</Link>
-        <Link href="/executive-intake">Start your move</Link>
+        <Link href="/ask-relo">Ask Relo</Link>
+        <Link href="/move">Land Ready</Link>
       </div>
       <div>
         <b>READ &amp; CONNECT</b>

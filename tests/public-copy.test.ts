@@ -55,9 +55,8 @@ describe('website copy', () => {
     expect(copy).not.toMatch(/reply within (?:two|2) hours/i);
   });
 
-  it('connects the commercial funnel without collapsing the editorial layer', () => {
+  it('points visitors to Ask Relo and the current Land Ready offer', () => {
     const move = readFileSync('app/move/page.tsx', 'utf8');
-    const intake = readFileSync('app/executive-intake/page.tsx', 'utf8');
     const home = readFileSync('app/page.tsx', 'utf8');
     const homepageLead = readFileSync(
       'components/editorial/HomepageLead.tsx',
@@ -65,25 +64,24 @@ describe('website copy', () => {
     );
     const homepageCampaign = readFileSync('lib/homepage-editorial.ts', 'utf8');
 
-    expect(move).toContain('href="/executive-intake"');
-    expect(move).not.toContain('href="/ask-relo"');
-    expect(move).toContain('href="/journal"');
-    expect(intake).toContain('TELL US ABOUT YOUR MOVE');
+    expect(move).toContain('href="/ask-relo"');
+    expect(move).toContain('£4,500');
+    expect(move).toContain('purchases are not open yet');
     expect(home).toContain('<HomepageLead campaign={activeCampaign} />');
     expect(homepageLead).toContain('return <CinematicJourney />');
     expect(homepageLead).toContain('{campaign.disclosure} with');
     expect(homepageLead).toMatch(
       /Ask Relo recommendations\s+remain guided by each reader's needs\./
     );
-    expect(move).toContain('LET US UNDERSTAND YOUR MOVE.');
+    expect(move).toContain('ARRIVE READY TO RENT IN LONDON.');
     expect(move).not.toContain('YOU DO NOT PAY BEFORE WE UNDERSTAND YOUR MOVE.');
     expect(homepageCampaign).toContain(
       'homepageEditorialCampaign: HomepageEditorialCampaign | null = null'
     );
     expect(home).toContain('href="/move"');
-    expect(home).toContain("'/executive-intake'");
+    expect(home).not.toContain("'/executive-intake'");
     expect(home).toContain("'/ask-relo'");
-    expect(home).toContain('href="/journal"');
+    expect(home).toContain("'/journal'");
   });
 
   it('keeps the partner media pack inside the homepage brand palette', () => {
@@ -125,7 +123,7 @@ describe('website copy', () => {
     expect(clientJourney).not.toMatch(/£5,000 (?:service|concierge)/i);
     expect(editorialJourney).toContain('EditorialPartnershipBand');
     expect(editorialJourney).toContain('Partnerships are clearly identified');
-    expect(editorialJourney).toContain('href="/executive-intake"');
+    expect(editorialJourney).toContain('href="/ask-relo"');
     expect(editorialJourney).toContain('href="/partner-application"');
   });
 

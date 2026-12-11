@@ -39,6 +39,19 @@ afterEach(() => {
 })
 
 describe('Ask Relo answer engine', () => {
+  it('keeps text and voice advice aligned with the current offer and launch state', () => {
+    for (const instructions of [ASK_RELO_INSTRUCTIONS, ASK_RELO_VOICE_INSTRUCTIONS]) {
+      expect(instructions).toContain('£4,500')
+      expect(instructions).toContain('£249')
+      expect(instructions).toContain('eight weeks')
+      expect(instructions).toContain('two')
+      expect(instructions).toContain('not currently open')
+      expect(instructions).toContain('no extra charge')
+      expect(instructions).not.toContain('£5,000 setup')
+      expect(instructions).not.toContain('£5,000 per month')
+    }
+  })
+
   it('validates bounded conversations with a durable session identifier', () => {
     expect(
       askReloRequestSchema.safeParse({

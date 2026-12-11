@@ -10,25 +10,25 @@ export default function Page() {
     <Layout>
       <EditorialPage
         label="ABOUT"
-        title="HELP FOR THE WHOLE MOVE."
-        intro="Finding a home is only one part of moving to London. We help you understand your choices and plan the move in a sensible order."
+        title="HELP FOR YOUR LONDON RENTAL MOVE."
+        intro="We help international professionals arriving in London prepare to apply, find a suitable rental home and settle in. Start with Ask Relo, then see what Land Ready includes."
         image="/images/editorial/london-street-hero.webp"
         sectionTitle="HOW WE WORK"
         items={[
           {
             number: '01',
             title: 'Independent',
-            text: 'Our advice answers to you and nobody else.',
+            text: 'We work for the person moving, with a rental brief shaped around their work, budget and daily life.',
           },
           {
             number: '02',
             title: 'Carefully checked',
-            text: 'We check journeys, schools and current market information before making a recommendation.',
+            text: 'We explain the trade-offs and check important details before you make a decision.',
           },
           {
             number: '03',
             title: 'Easy to reach',
-            text: 'You have one clear point of contact from the first call through your first weeks in London.',
+            text: 'Land Ready covers preparation, the search and practical settling-in support.',
           },
         ]}
       />

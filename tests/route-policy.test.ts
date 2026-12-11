@@ -6,7 +6,6 @@ const production = { isProduction: true, devToolsEnabled: false }
 describe('route lifecycle policy', () => {
   it('keeps the redesigned public and conversion journeys indexable', () => {
     expect(getRouteDecision('/move', production)).toEqual({ action: 'allow', indexable: true })
-    expect(getRouteDecision('/executive-intake', production)).toEqual({ action: 'allow', indexable: true })
     expect(getRouteDecision('/newsletter/mayfair-guide', production)).toEqual({ action: 'allow', indexable: true })
     expect(getRouteDecision('/partner-application/', production)).toEqual({ action: 'allow', indexable: true })
     expect(getRouteDecision('/editorial-policy', production)).toEqual({ action: 'allow', indexable: true })
@@ -15,7 +14,11 @@ describe('route lifecycle policy', () => {
   it('redirects superseded public journeys to their editorial equivalents', () => {
     expect(getRouteDecision('/concierge', production)).toEqual({ action: 'redirect', destination: '/ask-relo' })
     expect(getRouteDecision('/directory', production)).toEqual({ action: 'redirect', destination: '/network' })
-    expect(getRouteDecision('/book-consultation', production)).toEqual({ action: 'redirect', destination: '/executive-intake' })
+    expect(getRouteDecision('/book-consultation', production)).toEqual({ action: 'redirect', destination: '/move' })
+    expect(getRouteDecision('/executive-intake', production)).toEqual({ action: 'redirect', destination: '/move' })
+    expect(getRouteDecision('/international-professionals', production)).toEqual({ action: 'redirect', destination: '/move' })
+    expect(getRouteDecision('/london-move-map', production)).toEqual({ action: 'redirect', destination: '/move' })
+    expect(getRouteDecision('/london-landing-list', production)).toEqual({ action: 'redirect', destination: '/ask-relo' })
     expect(getRouteDecision('/newsletter/get-started', production)).toEqual({ action: 'redirect', destination: '/newsletter' })
     expect(getRouteDecision('/api/newsletter-signup', production)).toEqual({ action: 'redirect', destination: '/api/newsletter/subscribe' })
   })

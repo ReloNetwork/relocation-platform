@@ -106,8 +106,8 @@ export default function JournalArticle({ slug }: { slug: string }) {
                 will review the whole picture and turn it into a recommended
                 next step.
               </p>
-              <Link href="/executive-intake">
-                Start your move <span aria-hidden="true">→</span>
+              <Link href="/ask-relo">
+                Ask Relo about your move <span aria-hidden="true">→</span>
               </Link>
             </div>
             <aside>

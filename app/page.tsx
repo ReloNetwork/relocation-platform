@@ -5,7 +5,6 @@ import Layout from '@/components/Layout';
 import HomepageLead from '@/components/editorial/HomepageLead';
 import HorizontalIntelligence from '@/components/editorial/HorizontalIntelligence';
 import AskReloBand from '@/components/editorial/AskReloBand';
-import LandingListSignup from '@/components/editorial/LandingListSignup';
 import {
   getActiveHomepageEditorialCampaign,
   homepageEditorialCampaign,
@@ -28,21 +27,21 @@ export default function HomePage() {
           <div>
             <p className="eyebrow">THE RELO NETWORK</p>
             <h2>
-              LONDON,
+              MAKE LONDON
               <br />
-              MADE CLEARER.
+              WORK FOR YOU.
             </h2>
             <p>
-              Moving to London brings a lot of choices. We help you understand
-              the areas, plan what to do first and find the right people when
-              you need them.
+              Arriving in London for work? Ask Relo what to do first. Land Ready
+              gives you personal help with your rental search and the move into
+              your new home.
             </p>
             <div className="home-intro__actions">
-              <Link className="button button--gold" href="/move">
-                PLAN YOUR MOVE
+              <Link className="button button--gold" href="/ask-relo">
+                ASK RELO
               </Link>
-              <Link className="button button--ink" href="/journal">
-                READ LONDON GUIDES
+              <Link className="button button--ink" href="/move">
+                SEE LAND READY
               </Link>
             </div>
           </div>
@@ -55,33 +54,29 @@ export default function HomePage() {
         </section>
         <HorizontalIntelligence />
         <section className="programme">
-          <h2>
-            MAKE THE
-            <br />
-            MOVE.
-          </h2>
+          <h2>HOW WE CAN HELP.</h2>
           <div>
             {[
               [
                 '01',
-                'ASK ONE QUESTION',
-                'Ask about an area, a school, housing or what to do first.',
+                'ASK RELO',
+                'Ask about areas, rental applications, schools or what to do first. Five questions are free.',
                 '/ask-relo',
                 'Ask Relo',
               ],
               [
                 '02',
-                'LEARN ABOUT LONDON',
-                'Read practical guides and get The London Brief by email.',
-                '/journal',
-                'Read the Journal',
+                'LAND READY',
+                'A £4,500 rental move service, from preparation and search to settling in. Purchases are not open yet.',
+                '/move',
+                'See Land Ready',
               ],
               [
                 '03',
-                'TELL US ABOUT YOUR MOVE',
-                'Send your details when you are ready for a person to review them.',
-                '/executive-intake',
-                'Start Your Move',
+                'READ ABOUT LONDON',
+                'Read practical London guides. Join The London Brief only if you want it by email.',
+                '/journal',
+                'Read the Journal',
               ],
             ].map(([n, t, p, href, action]) => (
               <article key={n}>
@@ -137,13 +132,10 @@ export default function HomePage() {
             <br />
             READY.
           </h2>
-          <LandingListSignup
-            enabled={Boolean(
-              process.env.BEEHIIV_API_KEY &&
-              process.env.BEEHIIV_PUBLICATION_ID &&
-              process.env.BEEHIIV_LANDING_LIST_AUTOMATION_ID
-            )}
-          />
+          <div className="landing-signup landing-signup--paused">
+            <p>One clear service for your London rental move. £4,500, with the London Home &amp; Life Map included.</p>
+            <Link href="/move">SEE HOW LAND READY WORKS →</Link>
+          </div>
         </section>
         <AskReloBand />
       </main>

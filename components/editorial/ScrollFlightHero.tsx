@@ -49,22 +49,22 @@ export default function ScrollFlightHero() {
         <div className="flight-hero__veil" />
         <div className="flight-hero__copy">
           <span className="vertical-label">THE LONDON EDIT</span>
-          <p className="eyebrow">THE RELO NETWORK · LONDON MADE CLEARER</p>
+          <p className="eyebrow">FOR INTERNATIONAL PROFESSIONALS ARRIVING IN LONDON</p>
           <h1>
-            LONDON,
+            ARRIVE READY.
             <br />
-            BUT BETTER.
+            RENT WELL IN LONDON.
           </h1>
           <p>
-            Clear help with areas, homes, schools and the people you may need
-            for your move.
+            Ask Relo for a useful starting point. Land Ready helps with your
+            rental move from preparation to settling in.
           </p>
           <div>
             <Link className="button button--gold" href="/ask-relo">
               ASK RELO
             </Link>
             <Link className="button button--light" href="/move">
-              START YOUR MOVE
+              SEE LAND READY
             </Link>
           </div>
         </div>

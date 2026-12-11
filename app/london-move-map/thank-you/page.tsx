@@ -14,6 +14,6 @@ export default async function MoveMapThankYou({ searchParams }: { searchParams: 
     <p className="text-xs font-semibold uppercase tracking-[.25em] text-[#8B6C2F]">The Relo Network</p>
     <h1 className="mt-6 font-serif text-5xl">{paid ? 'Your consultation is underway.' : 'We could not confirm this payment.'}</h1>
     <p className="mt-7 text-lg leading-relaxed">{paid ? 'Thank you. Your £249 payment is confirmed. Your London Home & Life Map and video walkthrough will arrive by email within three working days of a complete brief. You can reply with one question within seven days of delivery.' : 'Check your Stripe confirmation before paying again. If you need help, email hello@therelonetwork.com with your order reference.'}</p>
-    <Link className="mt-9 inline-block border-b border-[#C9A24A] pb-1" href="/london-move-map">Return to the consultation →</Link>
+    <Link className="mt-9 inline-block border-b border-[#C9A24A] pb-1" href="/move">See Land Ready →</Link>
   </div></main></Layout>;
 }

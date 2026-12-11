@@ -28,8 +28,8 @@ export default function GlobalNavigationFixed() {
             {label}
           </Link>
         ))}
-        <Link className="nav-move" href="/executive-intake">
-          START YOUR MOVE
+        <Link className="nav-move" href="/move">
+          LAND READY
         </Link>
       </nav>
       <button

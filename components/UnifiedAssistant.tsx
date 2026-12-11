@@ -21,8 +21,6 @@ import {
   Volume2,
   VolumeX,
   Mail,
-  CalendarDays,
-  ClipboardList,
 } from 'lucide-react';
 import { useRetellClient } from '@/hooks/useRetellClient';
 import { trackCommercialEvent } from '@/lib/commercial-analytics';
@@ -67,12 +65,12 @@ const UnifiedAssistant = forwardRef<UnifiedAssistantRef, UnifiedAssistantProps>(
     const [showSummaryForm, setShowSummaryForm] = useState(false);
     const [summaryEmail, setSummaryEmail] = useState('');
     const [summaryConsent, setSummaryConsent] = useState(false);
+    const [briefOptIn, setBriefOptIn] = useState(false);
+    const [briefSignupFailed, setBriefSignupFailed] = useState(false);
     const [isFooterVisible, setIsFooterVisible] = useState(false);
     const [summaryStatus, setSummaryStatus] = useState<
       'idle' | 'sending' | 'sent' | 'failed'
     >('idle');
-    const calPath = process.env.NEXT_PUBLIC_CAL_COM_EMBED_ID || '';
-    const calUrl = calPath ? `https://cal.com/${calPath.replace(/^\/+/, '')}` : '';
     const voiceEnabled =
       process.env.NEXT_PUBLIC_ASK_RELO_VOICE_ENABLED === '1';
 
@@ -138,13 +136,11 @@ const UnifiedAssistant = forwardRef<UnifiedAssistantRef, UnifiedAssistantProps>(
       if ((isOpen || variant === 'embedded') && messages.length === 0) {
         const welcomeMessage: ChatMessage = {
           role: 'assistant',
-          content: `Hello. I'm Relo, your AI London Guide.
+          content: `Hello. I'm Relo. Tell me when you are moving to London and what you need to decide. I can help with areas, renting, schools and the order of your next steps.
 
-I can help you compare neighbourhoods, frame housing and school decisions, and make more confident choices about moving to or living in London.
+You can ask five free questions. Please do not share passport numbers, payment details or sensitive records.
 
-You can ask five introductory questions. Please do not share passport numbers, payment details or sensitive records.
-
-What would you like to understand about London?`,
+What would help you most right now?`,
           timestamp: new Date().toISOString(),
         };
         setMessages([welcomeMessage]);
@@ -440,7 +436,7 @@ What would you like to understand about London?`,
         const errorMessage: ChatMessage = {
           role: 'assistant',
           content:
-            "Sorry, Ask Relo is temporarily unavailable. Please try again in a moment or start your move for help from our team.",
+            "Sorry, Ask Relo is temporarily unavailable. Please try again in a moment.",
           timestamp: new Date().toISOString(),
         };
         setMessages((prev) => [...prev, errorMessage]);
@@ -462,28 +458,6 @@ What would you like to understand about London?`,
     const hasUsefulAnswer =
       usefulConversation.some((message) => message.role === 'user') &&
       usefulConversation.filter((message) => message.role === 'assistant').length > 1;
-
-    const prepareStartYourMove = () => {
-      const notes = usefulConversation
-        .filter((message, index) => !(index === 0 && message.role === 'assistant'))
-        .slice(-6)
-        .map((message) =>
-          `${message.role === 'user' ? 'Client' : 'Ask Relo'}: ${message.content}`
-        )
-        .join('\n\n')
-        .slice(0, 2600);
-
-      sessionStorage.setItem(
-        'ask_relo_transfer_data',
-        JSON.stringify({
-          otherRequirements: notes
-            ? `Notes transferred at your request from Ask Relo:\n\n${notes}`
-            : 'I spoke with Ask Relo Voice and would like a person to review my move.',
-        })
-      );
-      trackCommercialEvent('ask_relo_move_handoff_started', 'ask_relo');
-      window.location.assign('/executive-intake?source=ask-relo');
-    };
 
     const sendSummary = async () => {
       if (!summaryEmail.trim() || !summaryConsent || !sessionId) return;
@@ -507,6 +481,22 @@ What would you like to understand about London?`,
         if (!response.ok || !data.success) throw new Error(data.error);
         trackCommercialEvent('ask_relo_summary_requested', 'ask_relo');
         setSummaryStatus('sent');
+        if (briefOptIn) {
+          try {
+            const signup = await fetch('/api/newsletter/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email: summaryEmail.trim(),
+                source: 'ask-relo-optional-opt-in',
+                campaign: 'london-brief',
+              }),
+            });
+            setBriefSignupFailed(!signup.ok);
+          } catch {
+            setBriefSignupFailed(true);
+          }
+        }
       } catch (error) {
         console.error('Ask Relo summary request failed', error);
         setSummaryStatus('failed');
@@ -526,28 +516,12 @@ What would you like to understand about London?`,
           >
             <Mail className="h-4 w-4" /> Email my notes
           </button>
-          <button
-            type="button"
-            onClick={prepareStartYourMove}
+          <a
+            href="/move"
             className="flex items-center justify-center gap-2 bg-[#0B1B2B] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#183553]"
           >
-            <ClipboardList className="h-4 w-4" /> Start Your Move
-          </button>
-          {calUrl && (
-            <a
-              href={calUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() =>
-                trackCommercialEvent('move_review_opened', 'relocation', {
-                  source: 'ask_relo',
-                })
-              }
-              className="flex items-center justify-center gap-2 border border-[#D8D1C4] px-3 py-2 text-xs font-semibold text-[#0B1B2B] transition-colors hover:bg-[#F7F4ED] sm:col-span-2"
-            >
-              <CalendarDays className="h-4 w-4" /> Book a 20-minute Move Review
-            </a>
-          )}
+            See Land Ready
+          </a>
         </div>
         {showSummaryForm && summaryStatus !== 'sent' && (
           <div className="mt-3 bg-[#F7F4ED] p-3">
@@ -568,8 +542,16 @@ What would you like to understand about London?`,
                 onChange={(event) => setSummaryConsent(event.target.checked)}
                 className="mt-1"
               />
-              Send this conversation to this address as a one-off email. This does
-              not subscribe me to marketing.
+              Send this conversation to this address as a one-off email.
+            </label>
+            <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-[#4B5563]">
+              <input
+                type="checkbox"
+                checked={briefOptIn}
+                onChange={(event) => setBriefOptIn(event.target.checked)}
+                className="mt-1"
+              />
+              Also send me The London Brief by email. This is optional and I can unsubscribe at any time.
             </label>
             <button
               type="button"
@@ -593,6 +575,9 @@ What would you like to understand about London?`,
         {summaryStatus === 'sent' && (
           <p className="mt-3 bg-[#E8F1EA] px-3 py-2 text-xs text-[#285C35]">
             Your Ask Relo notes are on their way.
+            {briefSignupFailed && (
+              <> The London Brief signup did not work. You can <a className="underline" href="/newsletter">join separately</a>.</>
+            )}
           </p>
         )}
       </div>
@@ -600,28 +585,12 @@ What would you like to understand about London?`,
 
     const voiceFollowUpActions = (
       <div className="grid gap-2 pt-2">
-        <button
-          type="button"
-          onClick={prepareStartYourMove}
+        <a
+          href="/move"
           className="flex items-center justify-center gap-2 bg-[#0B1B2B] px-4 py-3 text-sm font-semibold text-white"
         >
-          <ClipboardList className="h-4 w-4" /> Start Your Move
-        </button>
-        {calUrl && (
-          <a
-            href={calUrl}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() =>
-              trackCommercialEvent('move_review_opened', 'relocation', {
-                source: 'ask_relo_voice',
-              })
-            }
-            className="flex items-center justify-center gap-2 border border-[#C9A24A] px-4 py-3 text-sm font-semibold text-[#0B1B2B]"
-          >
-            <CalendarDays className="h-4 w-4" /> Book a Move Review
-          </a>
-        )}
+          See Land Ready
+        </a>
       </div>
     );
 
@@ -1026,10 +995,10 @@ What would you like to understand about London?`,
                       </p>
                       {limitReached && (
                         <a
-                          href="/executive-intake"
+                          href="/move"
                           className="mt-3 flex w-full items-center justify-center bg-[#0B1B2B] px-4 py-3 text-sm font-semibold text-white"
                         >
-                          Share my private relocation brief
+                          See Land Ready
                         </a>
                       )}
                       {followUpActions}
@@ -1057,7 +1026,7 @@ What would you like to understand about London?`,
             <div>
               <h3 className="font-semibold text-[#0B1B2B]">Ask Relo</h3>
               <p className="text-sm text-[#6B7280]">
-                AI Assistant for London Relocation
+                Questions about London, answered
               </p>
             </div>
           </div>
@@ -1197,10 +1166,10 @@ What would you like to understand about London?`,
                 </p>
                 {limitReached && (
                   <a
-                    href="/executive-intake"
+                    href="/move"
                     className="mt-3 flex w-full items-center justify-center bg-[#0B1B2B] px-4 py-3 text-sm font-semibold text-white"
                   >
-                    Share my private relocation brief
+                    See Land Ready
                   </a>
                 )}
                 {followUpActions}
