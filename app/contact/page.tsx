@@ -13,14 +13,14 @@ const routes = [
   {
     number: '01',
     title: 'I am moving to London',
-    text: 'Tell us when you are moving, who is coming and what support you need. We turn the full picture into a clear, considered next step.',
-    action: 'Start your private brief',
-    href: '/executive-intake',
+    text: 'Ask Relo for a useful first answer, then see what our Land Ready rental move service includes.',
+    action: 'Ask Relo',
+    href: '/ask-relo',
   },
   {
     number: '02',
     title: 'I want to partner with you',
-    text: 'Share your business, audience and campaign goal. We will recommend the format, scope and next step best suited to the opportunity.',
+    text: 'Tell us about your business and what you would like to achieve. We will suggest a suitable way to work together.',
     action: 'Send a partner enquiry',
     href: '/partner-application',
   },
@@ -43,11 +43,11 @@ export default function ContactPage() {
               CONTACT
             </p>
             <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.98] sm:text-7xl">
-              LET&apos;S TALK ABOUT YOUR LONDON PLANS.
+              FIND THE RIGHT NEXT STEP.
             </h1>
             <p className="mt-7 max-w-2xl text-xl leading-8 text-[#4f5b53]">
-              Choose the route that fits. You will reach the right form without
-              repeating your story.
+              Ask about your move, read about Land Ready or contact us about a
+              partnership.
             </p>
           </div>
         </section>

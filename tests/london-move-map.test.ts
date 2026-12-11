@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NextRequest } from 'next/server';
 import { moveMapBriefSchema } from '@/lib/london-move-map';
-import { fulfilMoveMapOrder, isPaidMoveMap, moveMapReadiness } from '@/lib/london-move-map-server';
+import { fulfilMoveMapOrder, isPaidMoveMap } from '@/lib/london-move-map-server';
 import { getRouteDecision } from '@/lib/route-policy';
 
 const mocks = vi.hoisted(() => ({ accounts: vi.fn(), endpoints: vi.fn(), create: vi.fn(), retrieve: vi.fn(), update: vi.fn() }));
@@ -16,10 +15,6 @@ import { POST } from '@/app/api/london-move-map/checkout/route';
 const brief = { name: 'Example Buyer', email: 'buyer@example.com', currentLocation: 'New York', moveTiming: 'January', household: 'solo', firstStay: 'serviced', longerTermGoal: 'rent', workDestinations: 'Liverpool Street', housingBudget: '£5,000/month', homeNeeds: 'Two bedrooms', priorities: 'Short commute', topPriority: 'commute', decisionQuestion: 'Which area works best?', consent: true, startNow: true };
 const session = { id: 'cs_test_order', payment_status: 'paid', amount_total: 24900, currency: 'gbp', payment_intent: 'pi_order', customer_email: brief.email, metadata: { ...brief, type: 'london-move-map' } };
 const origin = 'https://www.therelonetwork.com';
-function request(body: unknown, from = origin) {
-  return new NextRequest(`${origin}/api/london-move-map/checkout`, { method: 'POST', headers: { 'content-type': 'application/json', origin: from, 'idempotency-key': '0123456789abcdef' }, body: JSON.stringify(body) });
-}
-
 beforeEach(() => {
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_example'); vi.stubEnv('STRIPE_WEBHOOK_SECRET', 'whsec_example'); vi.stubEnv('RESEND_API_KEY', 're_example');
   mocks.accounts.mockResolvedValue({ charges_enabled: true });
@@ -41,25 +36,10 @@ describe('paid London consultation', () => {
     expect(moveMapBriefSchema.safeParse({ ...brief, startNow: false }).success).toBe(false);
     expect(moveMapBriefSchema.safeParse({ ...brief, consent: false }).success).toBe(false);
   });
-  it('charges the server price even when a buyer supplies a different price', async () => {
-    const response = await POST(request({ ...brief, price: 1, successUrl: 'https://other.example' }));
-    expect(response.status).toBe(200);
-    const [params, options] = mocks.create.mock.calls[0];
-    expect(params.line_items[0].price_data.unit_amount).toBe(24900);
-    expect(params.line_items[0].price_data.currency).toBe('gbp');
-    expect(params.success_url).toBe(`${origin}/london-move-map/thank-you?session_id={CHECKOUT_SESSION_ID}`);
-    expect(options.idempotencyKey).toMatch(/^move-map\//);
-  });
-  it('keeps checkout closed without the required webhook or account configuration', async () => {
-    mocks.endpoints.mockResolvedValue({ data: [] });
-    expect((await POST(request(brief))).status).toBe(503);
-    expect(mocks.create).not.toHaveBeenCalled();
-    vi.stubEnv('RESEND_API_KEY', '');
-    expect((await moveMapReadiness(origin)).ready).toBe(false);
-  });
-  it('rejects cross-origin requests and incomplete briefs before creating a session', async () => {
-    expect((await POST(request(brief, 'https://other.example'))).status).toBe(403);
-    expect((await POST(request({ ...brief, name: '' }))).status).toBe(400);
+  it('closes new standalone Map purchases while preserving paid-order fulfilment', async () => {
+    const response = await POST();
+    expect(response.status).toBe(410);
+    await expect(response.json()).resolves.toMatchObject({ error: expect.stringContaining('Land Ready') });
     expect(mocks.create).not.toHaveBeenCalled();
   });
   it('never confirms an unpaid, unrelated, underpaid or wrong-currency order', () => {
@@ -85,9 +65,9 @@ describe('paid London consultation', () => {
     await fulfilMoveMapOrder(session as any, { paymentIntents: { retrieve: mocks.retrieve, update: mocks.update } } as any);
     expect(fetch).not.toHaveBeenCalled();
   });
-  it('keeps the landing page reachable and the confirmation out of search', () => {
+  it('redirects the retired offer while keeping historic confirmations reachable', () => {
     const production = { isProduction: true, devToolsEnabled: false };
-    expect(getRouteDecision('/london-move-map', production)).toEqual({ action: 'allow', indexable: true });
+    expect(getRouteDecision('/london-move-map', production)).toEqual({ action: 'redirect', destination: '/move' });
     expect(getRouteDecision('/london-move-map/thank-you', production)).toEqual({ action: 'allow', indexable: false });
   });
 });

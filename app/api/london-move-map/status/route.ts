@@ -1,10 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { moveMapReadiness } from '@/lib/london-move-map-server';
+import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
-export async function GET(request: NextRequest) {
-  try {
-    return NextResponse.json(await moveMapReadiness(request.nextUrl.origin), { headers: { 'Cache-Control': 'no-store' } });
-  } catch {
-    return NextResponse.json({ ready: false, reason: 'connection', mode: 'unavailable' }, { status: 503 });
-  }
+export async function GET() {
+  return NextResponse.json(
+    { ready: false, reason: 'included-in-land-ready', mode: 'unavailable' },
+    { headers: { 'Cache-Control': 'no-store' } },
+  );
 }

@@ -16,14 +16,14 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'The Relo Network | London, intelligently answered',
+    default: 'The Relo Network | Arrive ready to rent in London',
     template: '%s | The Relo Network',
   },
   description:
-    'Clear, independent help for international professionals and families moving to and living in London.',
+    'Ask Relo about your London move. Land Ready is personal rental search and settling-in support for international professionals arriving in London.',
   openGraph: {
     title: 'The Relo Network',
-    description: 'London, intelligently answered.',
+    description: 'Arrive ready to rent in London. Ask Relo for guidance and explore Land Ready rental move support.',
     siteName: 'The Relo Network',
     type: 'website',
     images: ['/images/editorial/london-street-hero.webp'],

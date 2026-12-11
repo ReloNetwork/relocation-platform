@@ -64,13 +64,13 @@ describe('transactional email templates', () => {
         { role: 'assistant', content: 'Start with the weekday journey.' },
       ],
       referenceId: 'AR-TEST1234',
-      startMoveUrl: 'https://preview.example.com/executive-intake',
+      landReadyUrl: 'https://preview.example.com/move',
       journalUrl: 'https://preview.example.com/journal',
     });
 
     expect(html).toContain('KEEP THE THREAD.');
     expect(html).toContain('Greenwich and &lt;Southwark&gt;');
-    expect(html).toContain('Start Your Move');
+    expect(html).toContain('See Land Ready');
     expect(html).toContain('does not subscribe you to marketing');
   });
 

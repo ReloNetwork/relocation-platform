@@ -6,15 +6,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const coreRoutes = [
     '',
     '/move',
-    '/london-move-map',
     '/live',
     '/discover',
     '/network',
     '/journal',
     '/about',
     '/ask-relo',
-    '/london-landing-list',
-    '/executive-intake',
     '/newsletter',
     '/partner-application',
     '/contact',
@@ -22,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: index === 0 ? ('daily' as const) : ('weekly' as const),
-    priority: index === 0 ? 1 : path === '/london-landing-list' ? 0.9 : 0.8,
+    priority: index === 0 ? 1 : path === '/move' ? 0.9 : 0.8,
   }));
 
   const articleRoutes = editorialArticles.map((article) => ({

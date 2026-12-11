@@ -100,7 +100,7 @@ export async function POST(request: Request) {
       html: askReloSummaryEmail({
         conversation,
         referenceId,
-        startMoveUrl: new URL('/executive-intake', siteUrl).toString(),
+        landReadyUrl: new URL('/move', siteUrl).toString(),
         journalUrl: new URL('/journal', siteUrl).toString(),
       }),
     })

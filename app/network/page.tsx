@@ -11,9 +11,9 @@ export default function Page() {
       <EditorialPage
         label="NETWORK"
         title="FIND THE RIGHT PEOPLE."
-        intro="Browse specialists in property, education, law, tax and household services, selected for their expertise and relevance to life in London."
+        intro="Find out which specialists may help with your move, from renting and schools to legal, tax and household questions."
         image="/images/editorial/london-interior.webp"
-        sectionTitle="EXPERTISE"
+        sectionTitle="WHO CAN HELP"
         items={[
           {
             title: 'Property & search',

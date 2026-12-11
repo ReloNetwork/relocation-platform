@@ -2,28 +2,24 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle, Clock, Mail } from 'lucide-react'
+import { CheckCircle, Clock, Mail } from 'lucide-react'
 import Layout from '@/components/Layout'
-import { trackCommercialEvent } from '@/lib/commercial-analytics'
 
 type IntakeReceipt = {
   name?: string
   email?: string
   referenceId?: string
+  journeyStage?: 'moving' | 'already-here'
 }
 
 export default function ExecutiveIntakeSuccessPage() {
   const [receipt, setReceipt] = useState<IntakeReceipt>({})
-  const calendarLink = process.env.NEXT_PUBLIC_CAL_COM_EMBED_ID
-  const consultationLink = calendarLink
-    ? calendarLink.includes('/')
-      ? calendarLink
-      : `${calendarLink}/30min`
-    : null
 
   useEffect(() => {
     const saved = sessionStorage.getItem('executive_intake_data')
-    if (!saved) return
+    if (!saved) {
+      return
+    }
 
     try {
       setReceipt(JSON.parse(saved))
@@ -31,10 +27,6 @@ export default function ExecutiveIntakeSuccessPage() {
       console.error('Unable to read executive intake receipt', error)
     }
   }, [])
-
-  const bookingUrl = consultationLink
-    ? `https://cal.com/${consultationLink}?name=${encodeURIComponent(receipt.name || '')}&email=${encodeURIComponent(receipt.email || '')}`
-    : null
 
   return (
     <Layout className="bg-[#FAFAF9] min-h-screen">
@@ -53,9 +45,8 @@ export default function ExecutiveIntakeSuccessPage() {
             YOUR BRIEF IS WITH US.
           </h1>
           <p className="text-lg text-[#6B7280] max-w-2xl mb-8">
-            We will review the timing, household needs and level of support
-            required, then reply within one business day with the most
-            appropriate next step.
+            We will review your timing, household needs and questions, then
+            reply by email with the clearest next step.
           </p>
 
           {receipt.referenceId && (
@@ -71,7 +62,7 @@ export default function ExecutiveIntakeSuccessPage() {
             <div className="border-t border-[#E5E7EB] pt-5">
               <Clock className="w-5 h-5 text-[#C9A24A] mb-3" />
               <h2 className="font-semibold text-[#0B1B2B] mb-2">
-                Human review first
+                Our team reviews your brief
               </h2>
               <p className="text-sm text-[#6B7280]">
                 A member of our team is reviewing your priorities, timing and
@@ -84,25 +75,19 @@ export default function ExecutiveIntakeSuccessPage() {
                 A clear recommendation
               </h2>
               <p className="text-sm text-[#6B7280]">
-                We will reply with the clearest route forward and the support
-                best placed to make a meaningful difference.
+                We will tell you what we recommend doing next and how we can
+                help.
               </p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            {bookingUrl && (
-              <a
-                href={bookingUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackCommercialEvent('qualification_call_booked', 'relocation')}
-                className="bg-[#C9A24A] text-white px-6 py-3 font-semibold inline-flex items-center justify-center gap-2"
-              >
-                Book a private relocation consultation
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            )}
+            <Link
+              href="/move"
+              className="bg-[#C9A24A] text-[#0B1B2B] px-6 py-3 font-semibold inline-flex items-center justify-center"
+            >
+              See Land Ready
+            </Link>
             <Link
               href="/journal"
               className="border border-[#0B1B2B] text-[#0B1B2B] px-6 py-3 font-semibold inline-flex items-center justify-center"

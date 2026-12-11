@@ -267,7 +267,7 @@ export function executiveConfirmationEmail(options: {
         value: escapeEmailHtml(formatBudget(intake.budget)),
       },
     ])}
-    <p style="margin:24px 0 0;"><strong>No payment has been taken.</strong> If there is a strong fit, we will recommend a private briefing call or the appropriate relocation engagement before any payment link is issued.</p>
+    <p style="margin:24px 0 0;"><strong>No payment has been taken.</strong> Land Ready purchases are not open yet. You can read what the service includes on our Move page.</p>
     ${button('Read the London Journal', journalUrl)}`;
 
   return layout({
@@ -284,10 +284,10 @@ export function executiveConfirmationEmail(options: {
 export function askReloSummaryEmail(options: {
   conversation: AskReloMessage[];
   referenceId: string;
-  startMoveUrl: string;
+  landReadyUrl: string;
   journalUrl: string;
 }) {
-  const { conversation, referenceId, startMoveUrl, journalUrl } = options;
+  const { conversation, referenceId, landReadyUrl, journalUrl } = options;
   const exchanges = conversation
     .map(({ role, content }) => {
       const label = role === 'user' ? 'You asked' : 'Relo replied';
@@ -301,8 +301,8 @@ export function askReloSummaryEmail(options: {
   const body = `<p style="margin:0 0 18px;color:#142e50;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.35;">Your London move, made easier to revisit.</p>
     <p style="margin:0 0 24px;">Here are the notes you asked Relo to send. They are general guidance rather than legal, tax, immigration, school, financial or property advice.</p>
     ${exchanges}
-    ${callout('A sensible next step', 'If your dates, household needs and priorities are taking shape, share the private Start Your Move brief for human review.')}
-    ${button('Start Your Move', startMoveUrl)}
+    ${callout('A sensible next step', 'If you want personal support with a London rental move, read what Land Ready includes. Purchases are not open yet.')}
+    ${button('See Land Ready', landReadyUrl)}
     <p style="margin:24px 0 0;font-size:13px;"><a href="${escapeEmailHtml(journalUrl)}" style="color:#9b6823;">Read practical London guidance in the Journal →</a></p>`;
 
   return layout({
